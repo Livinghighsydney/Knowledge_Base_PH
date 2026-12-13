@@ -37,7 +37,7 @@ Decisions confirmed (2026-12-13): "Suburb" becomes **Area** in the UI; all modul
 - [x] Home grid layout (`kb_home_layout`) = AU's, minus Room Price Calculator and Inspection Application cards (Properties, Helpdesk, Marketing, Accounting, Directors)
 - [x] Config read **read-only** from AU (READ ONLY transaction, config columns only) into the reviewed seed file `backend/app/cli/structure_seed.json`. AU's two removed test modules ("test 1", "test 2") left out
 - [x] Idempotent seed command: `python -m app.cli.seed_structure` (`--dry-run`, `--force`)
-- [~] First super admin via `python -m app.cli.seed_admin --email … --role super_admin` (new `--role` option; password prompted) **(you: which email?)**
+- [x] First super admin via `python -m app.cli.seed_admin --email … --role super_admin` (new `--role` option; password prompted)
 
 ## Phase 4 — Database & cost optimisation
 - [x] Pin exact dependency versions from the working AU environment (`sentry-sdk` pinned in Phase 5: not installed in AU's venv). Dropped never-imported `pgvector`, `anthropic`, `psycopg2-binary`
@@ -46,7 +46,7 @@ Decisions confirmed (2026-12-13): "Suburb" becomes **Area** in the UI; all modul
 - [x] Review indexes against the real query paths: all hot paths covered (pages by category + partial active index, `page_views.viewed_at`, `audit_logs.created_at`, `refresh_tokens.jti`). Found 5 plain indexes duplicating UNIQUE constraints (modules.slug, department_sections.department, migration_jobs.kind, refresh_tokens.jti, users.email) and a few unindexed FKs; negligible at PH table sizes, so **no schema change** (keeps migrations identical to AU). Candidate cleanup for both copies later
 - [x] Retention purges (audit 7d, views 30d, expired refresh tokens), hourly-throttled: already present; they run on writes, never on a timer, so they don't wake an idle DB
 - [x] Long cache headers on proxied media: uuid-named uploads/avatars → `private, max-age=31536000, immutable`; anything else keeps 10 min
-- [ ] Neon console settings **(you)**: Singapore region, 0.25 CU min/max, autosuspend 5 min, history retention ≤ 1 day
+- [x] Neon settings applied via API at creation: Singapore, 0.25 CU min/max, autosuspend 5 min, history retention 1 day
 
 ## Phase 5 — Local verification
 - [x] Fresh Postgres 18 (Docker) → `aerich upgrade` builds the full schema from zero (all 29 migrations)
@@ -56,19 +56,19 @@ Decisions confirmed (2026-12-13): "Suburb" becomes **Area** in the UI; all modul
 
 ## Phase 6 — Provision hosting **(you: accounts)**
 - [x] GitHub repo `Livinghighsydney/Knowledge_Base_PH` + push (initial commit `cc973a1`)
-- [ ] Neon project (Singapore) → `DATABASE_URL` **(blocked: needs a Neon API key; AU .env only holds AU's DB URL)**
-- [ ] Supabase project (Singapore) → private bucket `kb-assets` + S3 keys **(blocked: needs a Supabase access token; AU .env only holds AU's project keys)**
-- [~] Railway project `living-high-kb-ph` created (workspace "livinghighsydney's Projects", id `2e7d7888-…`). Still to do: service from `backend/`, Singapore region, env vars, `api.livinghigh.com.ph` (after Neon + Supabase)
+- [x] Neon project `living-high-kb-ph` (`cool-meadow-30958246`, `aws-ap-southeast-1`, PG 18, db `kb`, role `kb_owner`). Railway uses the pooled URL; migrations/backups use the direct URL. (An older, unrelated `LivingHigh-PH` project in us-east-2 exists in the same Neon org: not used, left untouched)
+- [x] Supabase project `living-high-kb-ph` (ref `zatdxuzlsebkkeokwlga`, Singapore `ap-southeast-1`, same org as AU's projects but a separate project; Pro plan, ~US$10/mo compute). Private buckets `kb-assets` and `db-backups` created; S3 protocol on; S3 access key `kb-ph-backend` (write/read/delete tested)
+- [x] Railway project `living-high-kb-ph`, service `api`: GitHub `main`, root `backend`, Dockerfile, health check `/api/v1/health`, 1 replica in **Singapore** (`asia-southeast1-eqsg3a`; set via `multiRegionConfig`, the plain `region` field is ignored and first deploy landed in `sfo`). New `JWT_SECRET`. Domain `api.livinghigh.com.ph`. Note: Railway's API now rejects `railwayConfigFile` (Config as Code deprecated), so settings live on the service; `backend/railway.json` kept for parity with AU
 - [x] Vercel project `living-high-kb-ph` (team Livinghigh, separate from AU's `living-high-kb`): root `frontend`, Vite, Node 24, Git-connected to `Livinghighsydney/Knowledge_Base_PH` (main). Env vars `VITE_API_BASE`, `VITE_APP_TIMEZONE`, `VITE_APP_LOCALE`. Domain `kb.livinghigh.com.ph` added
-- [~] DNS at Porkbun (API access on for livinghigh.com.ph only). Resend records added (DKIM `resend._domainkey`, MX + SPF TXT `send`, CNAME `rsend`). `kb` CNAME → Vercel added. Still to add: `api` (Railway). The default parking ALIAS and wildcard CNAME are still in place.
-- [~] Resend: domain `livinghigh.com.ph` added (Tokyo region). DNS is published and verification is triggered; waiting on Resend. Separate PH key, sending-only, restricted to that domain (stored in gitignored `backend/.env.production.local`)
-- [ ] GitHub secrets for backups (Neon URL, Supabase, R2, Slack)
-- First super admin: `zunair@livinghigh.com.au` (seed after Neon is up)
+- [x] DNS at Porkbun (API access on for livinghigh.com.ph only). Resend records (DKIM `resend._domainkey`, MX + SPF TXT `send`, CNAME `rsend`); `kb` CNAME → Vercel; `api` CNAME → Railway + `_railway-verify.api` TXT. The default parking ALIAS and wildcard CNAME are still in place.
+- [x] Resend: domain `livinghigh.com.ph` **verified** (Tokyo region). Separate PH key, sending-only, restricted to that domain (stored in gitignored `backend/.env.production.local`)
+- [~] GitHub secrets: `NEON_DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` set (PH project). Still to do: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` **(you: PH R2 bucket + token; don't reuse AU's bucket)**; `SLACK_WEBHOOK_URL` optional
+- First super admin: `zunair@livinghigh.com.au`
 
 ## Phase 7 — Go-live checks
-- [ ] Seed structure + super admin on production
-- [ ] End-to-end: login, invite, accept invite, create area/property, upload, archive, audit log
-- [ ] Run both backup workflows once manually
+- [x] `aerich upgrade` (29 migrations) + `seed_structure` + super admin on production. Admin created with a random password; a reset email was sent (Resend: sent) so the owner sets their own
+- [~] Live checks done: API health (Singapore, ~0.33 s), CORS allows only kb.livinghigh.com.ph, bundle points at the PH API, reset email delivered. Still to do after first login: invite, create area/property, upload, archive, audit log; browser click-through
+- [~] DB backup workflow run manually: success, `db-backups/ph-kb/kb_2026-12-14_0501.dump` (95 KB). Asset backup waits on R2 secrets
 - [ ] Hand-over notes
 
 ---
