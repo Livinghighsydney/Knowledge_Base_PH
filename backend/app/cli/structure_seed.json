@@ -1,0 +1,225 @@
+{
+  "_about": "PH structure seed. Built 2026-12-13 from a read-only read of AU module/department configuration. Excluded: Room Price Calculator, Inspection Application, and AU's removed test modules. All layouts empty. No pages, users or files. Applied by: python -m app.cli.seed_structure",
+  "modules": [
+    {
+      "slug": "properties",
+      "label": "Property Handbooks",
+      "icon": "building",
+      "order": 10,
+      "is_builtin": true,
+      "grouping": "suburb",
+      "default_type": "building",
+      "hidden": false,
+      "removed": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "slug": "departments",
+      "label": "Departments",
+      "icon": "sitemap",
+      "order": 20,
+      "is_builtin": true,
+      "grouping": "department",
+      "default_type": "general",
+      "hidden": false,
+      "removed": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "slug": "company",
+      "label": "Company / General",
+      "icon": "doc",
+      "order": 30,
+      "is_builtin": true,
+      "grouping": null,
+      "default_type": "general",
+      "hidden": false,
+      "removed": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "slug": "employees",
+      "label": "Employees & HR",
+      "icon": "id-card",
+      "order": 40,
+      "is_builtin": true,
+      "grouping": null,
+      "default_type": "general",
+      "hidden": false,
+      "removed": true,
+      "staff_access": false,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "slug": "policies",
+      "label": "Policies",
+      "icon": "shield",
+      "order": 50,
+      "is_builtin": true,
+      "grouping": null,
+      "default_type": "general",
+      "hidden": false,
+      "removed": true,
+      "staff_access": false,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "slug": "archive",
+      "label": "Archive",
+      "icon": "archive",
+      "order": 60,
+      "is_builtin": true,
+      "grouping": null,
+      "default_type": "general",
+      "hidden": true,
+      "removed": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    }
+  ],
+  "department_sections": [
+    {
+      "department": "marketing",
+      "label": null,
+      "icon": "users",
+      "order": 10,
+      "hidden": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "accounting",
+      "label": null,
+      "icon": "clipboard",
+      "order": 20,
+      "hidden": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "leasing",
+      "label": null,
+      "icon": "sitemap",
+      "order": 30,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "helpdesk",
+      "label": "Helpdesk Management",
+      "icon": "wrench",
+      "order": 40,
+      "hidden": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "directors",
+      "label": null,
+      "icon": "lock",
+      "order": 50,
+      "hidden": false,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "cleaning",
+      "label": null,
+      "icon": "sitemap",
+      "order": 60,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "maintenance",
+      "label": null,
+      "icon": null,
+      "order": 70,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "leadership",
+      "label": null,
+      "icon": null,
+      "order": 80,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "onshore",
+      "label": null,
+      "icon": "sitemap",
+      "order": 100,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    },
+    {
+      "department": "offshore",
+      "label": null,
+      "icon": null,
+      "order": 100,
+      "hidden": true,
+      "staff_access": true,
+      "allowed_teams": [],
+      "layout": null
+    }
+  ],
+  "kb_home_layout": {
+    "items": [
+      {
+        "id": "home-properties",
+        "type": "card",
+        "kind": "module",
+        "ref": "properties"
+      },
+      {
+        "id": "home-helpdesk",
+        "type": "card",
+        "kind": "dept",
+        "ref": "helpdesk"
+      },
+      {
+        "id": "home-marketing",
+        "type": "card",
+        "kind": "dept",
+        "ref": "marketing"
+      },
+      {
+        "id": "home-accounting",
+        "type": "card",
+        "kind": "dept",
+        "ref": "accounting"
+      },
+      {
+        "id": "home-directors",
+        "type": "card",
+        "kind": "dept",
+        "ref": "directors"
+      }
+    ]
+  }
+}

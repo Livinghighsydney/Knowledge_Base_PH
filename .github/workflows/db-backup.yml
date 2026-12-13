@@ -1,0 +1,69 @@
+name: Daily DB Backup (PH)
+
+# 2am Manila (UTC+8, no DST) = 18:00 UTC
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+# pg_dump must be >= the server's major version. Neon runs PostgreSQL 18, and
+# Ubuntu's default postgresql-client is 16, which aborts with "server version
+# mismatch". Bump this if Neon is upgraded to a newer major version.
+env:
+  PG_MAJOR: '18'
+
+jobs:
+  backup-neon-kb:
+    name: Neon — PH KB database
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PostgreSQL ${{ env.PG_MAJOR }} client (official PGDG repo)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq "postgresql-client-${PG_MAJOR}"
+          echo "/usr/lib/postgresql/${PG_MAJOR}/bin" >> "$GITHUB_PATH"
+
+      - name: Dump database
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: |
+          [ -z "$DATABASE_URL" ] && { echo "ERROR: NEON_DATABASE_URL secret is missing" >&2; exit 1; }
+          pg_dump --version
+          TIMESTAMP=$(TZ='Asia/Manila' date +%Y-%m-%d_%H%M)
+          echo "FILENAME=kb_${TIMESTAMP}.dump" >> $GITHUB_ENV
+          # Read-only: pg_dump only SELECTs; nothing in the database is changed.
+          pg_dump "$DATABASE_URL" -Fc --no-owner --no-privileges -f "kb_${TIMESTAMP}.dump"
+          # Sanity-check the archive is readable before uploading it.
+          pg_restore --list "kb_${TIMESTAMP}.dump" > /dev/null
+          echo "Size: $(du -sh kb_${TIMESTAMP}.dump | cut -f1)"
+
+      - name: Upload to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FILENAME: ${{ env.FILENAME }}
+          BACKUP_PREFIX: ph-kb
+        run: python3 .github/scripts/upload_backup.py
+
+      - name: Prune backups older than 7 days
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BACKUP_PREFIX: ph-kb
+          RETAIN_DAYS: '7'
+          # Never prune below this many backups, even if they're old — so a
+          # run of failed days can't delete the last good copies.
+          MIN_KEEP: '3'
+        run: python3 .github/scripts/prune_backups.py
+
+      - name: Alert Slack on failure
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/scripts/notify_failure.py "PH KB — Daily DB Backup"

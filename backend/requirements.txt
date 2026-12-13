@@ -1,0 +1,46 @@
+# Exact versions, pinned from the working AU environment (2026-12-13) so every
+# deploy is reproducible. Upgrade deliberately: bump, test locally, then deploy.
+
+# --- Web framework ---
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+gunicorn==26.0.0
+python-multipart==0.0.32
+websockets==17.0.1
+
+# --- ORM / DB / migrations ---
+tortoise-orm==1.1.7
+asyncpg==0.31.0
+aerich==0.9.3
+tzdata==2026.3  # Windows has no system tz database; also needed for ZoneInfo("Asia/Manila") on slim images
+
+# --- Auth / security ---
+bcrypt==5.0.0
+PyJWT==2.13.0
+
+# --- Config / validation ---
+pydantic==2.13.4
+pydantic-settings==2.14.2
+python-dotenv==1.2.2
+email-validator==2.3.0
+
+# --- HTTP client ---
+httpx==0.28.1
+
+# --- HTML sanitization (page content) ---
+bleach==6.4.0
+tinycss2==1.5.1  # lets bleach sanitize a safe inline-CSS subset (text-align, colours)
+
+# --- Media / object storage ---
+boto3==1.43.63    # S3-compatible client for Supabase Storage
+Pillow==12.3.0    # WebP compression for images before upload
+cloudinary==1.45.0  # only imported if CLOUDINARY_* is set (unused in PH)
+
+# --- MCP (imported at startup; the server itself is OFF: MCP_ENABLED=false) ---
+fastmcp==3.4.7
+
+# --- Monitoring ---
+sentry-sdk[fastapi]==3.1.0  # not installed in the AU venv; resolved 2026-12-13
+
+# Not carried over from AU (never imported by the app): pgvector, anthropic,
+# psycopg2-binary (only used by AU's one-off scripts/).

@@ -1,0 +1,12 @@
+[project]
+name = "livinghigh-ops"
+version = "0.1.0"
+description = "Living High — internal ops platform (knowledge store, dashboard, chat backend)"
+requires-python = ">=3.12"
+
+[tool.aerich]
+# Aerich reads the same TORTOISE_ORM dict the app uses, so migrations and
+# runtime never drift. Run `aerich init-db` once the first model exists.
+tortoise_orm = "app.core.database.TORTOISE_ORM"
+location = "./migrations"
+src_folder = "./."

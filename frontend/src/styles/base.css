@@ -1,0 +1,328 @@
+/* ════════════════════════════════════════════════════════════════
+   Base — resets, typography, ambient background, glass utilities
+   ════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  letter-spacing: -0.008em;
+  font-feature-settings: "cv11" 1, "ss01" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient colour field + noise disabled — the app uses a plain white
+   background. (Kept as no-ops so the aurora/field markup can be restored by
+   re-enabling these if ever wanted.) */
+body::before,
+body::after {
+  display: none;
+}
+
+@keyframes field-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2.5%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 2.5%, 0) scale(1.02); }
+}
+
+/* ── Ambient aurora ───────────────────────────────────────────
+   A few large, super-soft glows that slowly drift + morph behind
+   all content. Sits above the colour field/noise, below content,
+   and never intercepts clicks. Transform-only motion = GPU-cheap. */
+.aurora {
+  display: none; /* plain white background — aurora glows disabled */
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(66px) saturate(104%);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+/* Each blob wanders a slow closed loop (continuous flow, not a back-and-forth
+   pulse). Durations differ so the field never repeats obviously. */
+/* Palette pulled straight from the Aqua-Glass tokens — soft, pale, cool so the
+   aurora reads as light through frosted glass, not bold colour. Blue-dominant
+   with a cyan-300 accent. */
+.aurora__blob--1 {
+  width: 52vmax; height: 52vmax; left: -14vmax; top: -16vmax;
+  background: radial-gradient(closest-side, #93bbfb, transparent 100%); /* --blue-300 */
+  animation: aurora-a 38s ease-in-out infinite;
+}
+.aurora__blob--2 {
+  width: 46vmax; height: 46vmax; right: -12vmax; top: -10vmax;
+  background: radial-gradient(closest-side, #bfd6fd, transparent 100%); /* --blue-200 */
+  animation: aurora-b 46s ease-in-out infinite;
+}
+.aurora__blob--3 {
+  width: 48vmax; height: 48vmax; right: -8vmax; bottom: -18vmax;
+  background: radial-gradient(closest-side, #7ddcf5, transparent 100%); /* --cyan-300 */
+  animation: aurora-c 41s ease-in-out infinite;
+}
+.aurora__blob--4 {
+  width: 44vmax; height: 44vmax; left: -10vmax; bottom: -14vmax;
+  background: radial-gradient(closest-side, #cfe0fb, transparent 100%); /* --bg-tint-a */
+  animation: aurora-d 50s ease-in-out infinite;
+}
+.aurora__blob--5 {
+  width: 34vmax; height: 34vmax; left: 36%; top: 32%;
+  opacity: 0.42;
+  background: radial-gradient(closest-side, #aecafb, transparent 100%); /* pale blue */
+  animation: aurora-e 43s ease-in-out infinite;
+}
+
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(11vmax, 7vmax, 0) scale(1.16); }
+  66%      { transform: translate3d(5vmax, 13vmax, 0) scale(1.06); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
+  33%      { transform: translate3d(-12vmax, 8vmax, 0) scale(0.96); }
+  66%      { transform: translate3d(-6vmax, -6vmax, 0) scale(1.12); }
+}
+@keyframes aurora-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(-9vmax, -11vmax, 0) scale(1.15); }
+  66%      { transform: translate3d(-14vmax, -3vmax, 0) scale(1.04); }
+}
+@keyframes aurora-d {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  33%      { transform: translate3d(12vmax, -9vmax, 0) scale(1.18); }
+  66%      { transform: translate3d(4vmax, -13vmax, 0) scale(1); }
+}
+@keyframes aurora-e {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.92); }
+  33%      { transform: translate3d(9vmax, 7vmax, 0) scale(1.2); }
+  66%      { transform: translate3d(-7vmax, 10vmax, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob { animation: none; }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
+}
+
+::selection {
+  background: rgba(59, 120, 236, 0.22);
+  color: var(--slate-950);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--r-xs);
+}
+
+/* ── Scrollbars ───────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--slate-300) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(120, 138, 168, 0.38);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--r-pill);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 116, 150, 0.6);
+  background-clip: content-box;
+}
+
+/* ════════════════════════════════════════════════════════════
+   Glass utilities
+   ════════════════════════════════════════════════════════════ */
+
+.glass,
+.glass-panel {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Specular highlight that runs along the top edge of a glass surface. */
+.glass-spec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.06) 26%,
+    rgba(255, 255, 255, 0) 55%
+  );
+}
+
+/* Kept for markup compatibility — now a soft light film instead of grain. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* ── Shared type helpers ──────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.spin {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  animation: spin 0.65s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Boot screen ──────────────────────────────────────────── */
+.app-loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--grad-deep);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-loading::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(30vmax 30vmax at 30% 30%, rgba(59, 120, 236, 0.45), transparent 60%),
+    radial-gradient(28vmax 28vmax at 72% 68%, rgba(20, 165, 208, 0.34), transparent 62%);
+  filter: blur(24px);
+  animation: field-drift 12s var(--ease-in-out) infinite alternate;
+}
+
+.app-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-100%);
+  animation: sweep 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes sweep {
+  to { transform: translateX(100%); }
+}
+
+/* ── Shared keyframes used across sheets ──────────────────── */
+@keyframes float-slow {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(0, -18px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(18, 161, 122, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(18, 161, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(18, 161, 122, 0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

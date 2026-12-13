@@ -1,0 +1,452 @@
+/* ════════════════════════════════════════════════════════════════
+   Login / Accept-invite — the showpiece
+   Left: dark aurora brand stage.  Right: floating glass form.
+   ════════════════════════════════════════════════════════════════ */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  background: var(--bg);
+}
+
+/* ────────────────────────────────────────────────────────────
+   BRAND STAGE
+   ──────────────────────────────────────────────────────────── */
+.brand {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 54px;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-on-dark);
+  background: var(--grad-deep);
+  isolation: isolate;
+  border-radius: 0 var(--r-2xl) var(--r-2xl) 0;
+  box-shadow: var(--shadow-xl);
+}
+
+/* Aurora: three slow blobs, blurred into one another. */
+.brand__mesh {
+  position: absolute;
+  inset: -22%;
+  z-index: -2;
+  background:
+    radial-gradient(30vmax 28vmax at 18% 22%, rgba(59, 120, 236, 0.62), transparent 62%),
+    radial-gradient(26vmax 26vmax at 82% 30%, rgba(20, 165, 208, 0.42), transparent 64%),
+    radial-gradient(32vmax 30vmax at 60% 88%, rgba(37, 89, 217, 0.55), transparent 66%),
+    radial-gradient(22vmax 22vmax at 24% 78%, rgba(125, 220, 245, 0.24), transparent 62%);
+  filter: blur(22px) saturate(130%);
+  animation: brand-drift 26s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes brand-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(-3%, 3%, 0) scale(1.1) rotate(2deg); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.04) rotate(-2deg); }
+}
+
+/* Faint architectural grid, gives the panel a sense of scale. */
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(90% 80% at 50% 40%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(90% 80% at 50% 40%, #000 20%, transparent 78%);
+}
+
+/* Oversized ghost monogram. */
+.brand__glyph {
+  position: absolute;
+  right: -6%;
+  bottom: -14%;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(240px, 34vw, 460px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: var(--tracking-tighter);
+  color: rgba(255, 255, 255, 0.045);
+  user-select: none;
+  animation: float-slow 16s var(--ease-in-out) infinite;
+}
+
+/* Floating glass orbs — depth cues in front of the aurora. */
+.brand__orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 2px 12px rgba(255, 255, 255, 0.28),
+    inset 0 -14px 30px rgba(20, 40, 90, 0.35),
+    0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.brand__orb--a {
+  width: 190px;
+  height: 190px;
+  top: 12%;
+  right: 12%;
+}
+
+.brand__orb--b {
+  width: 96px;
+  height: 96px;
+  top: 46%;
+  right: 34%;
+  opacity: 0.8;
+}
+
+.brand__orb--c {
+  width: 54px;
+  height: 54px;
+  top: 26%;
+  right: 40%;
+  opacity: 0.65;
+}
+
+.brand__inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Lockup ── */
+.brand__mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand__mark-badge {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-dark-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+.brand__mark-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+}
+
+/* ── Hero copy ── */
+.brand__hero {
+  margin-top: auto;
+  padding: 24px 0 24px;
+  max-width: none;
+}
+
+.brand__headline {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: var(--tracking-tighter);
+  color: #fff;
+  max-width: 20ch;
+}
+
+.brand__headline-accent {
+  background: linear-gradient(100deg, var(--cyan-300) 0%, #b9d4ff 55%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+
+.brand__lede {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 44ch;
+  color: rgba(226, 236, 250, 0.72);
+}
+
+/* ── Stats strip: an inline glass rail ── */
+.brand__stats {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 18px 22px;
+  border-radius: var(--r-lg);
+  background: var(--glass-dark);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--shadow-glass-dark);
+}
+
+.brand__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand__stat-num {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+}
+
+.brand__stat-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(206, 220, 240, 0.55);
+}
+
+.brand__stat-div {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.2) 40%,
+    rgba(255, 255, 255, 0.2) 60%,
+    transparent
+  );
+}
+
+.brand__footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 34px;
+  font-size: 12px;
+  color: rgba(206, 220, 240, 0.38);
+  letter-spacing: 0.01em;
+}
+
+/* ────────────────────────────────────────────────────────────
+   FORM SIDE
+   ──────────────────────────────────────────────────────────── */
+.login__form-side {
+  display: grid;
+  place-items: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow-y: auto;
+}
+
+.login__form-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 42px 38px 36px;
+  border-radius: var(--r-xl);
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass), var(--shadow-lg);
+}
+
+/* Specular edge highlight on the card. */
+.login__form-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.04) 22%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.login__kicker {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.login__title {
+  font-family: var(--font-display);
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tighter);
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login__subtitle {
+  margin-top: 9px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.login__form {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Two fields side by side (e.g. first / last name). */
+.login__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 420px) {
+  .login__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.login__submit {
+  width: 100%;
+  margin-top: 6px;
+  height: 48px;
+  font-size: 15px;
+}
+
+.login__error {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--danger-deep);
+  background: var(--danger-soft);
+  border: 1px solid rgba(224, 72, 61, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.login__foot {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* "Forgot your password?" under the sign-in button. */
+.login__forgot {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.login__link {
+  color: var(--blue-600, #2559d9);
+  font-weight: 600;
+  text-decoration: none;
+}
+.login__link:hover {
+  text-decoration: underline;
+}
+
+/* ────────────────────────────────────────────────────────────
+   Responsive — brand stage collapses to a banner
+   ──────────────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .brand {
+    padding: 44px 44px;
+  }
+  .brand__hero {
+    padding: 36px 0 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    border-radius: 0 0 var(--r-2xl) var(--r-2xl);
+    padding: 40px 28px 34px;
+    min-height: 380px;
+  }
+  .brand__glyph {
+    font-size: 300px;
+    right: -10%;
+    bottom: -22%;
+  }
+  .brand__orb--b,
+  .brand__orb--c {
+    display: none;
+  }
+  .brand__orb--a {
+    width: 130px;
+    height: 130px;
+    top: 8%;
+    right: 8%;
+  }
+  .brand__hero {
+    padding: 32px 0 26px;
+  }
+  .brand__headline {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  .login__form-side {
+    order: -1; /* form first — never scroll past the banner to log in */
+    padding: 40px 22px 34px;
+  }
+  .brand {
+    order: 0;
+    border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand__stats {
+    padding: 14px 16px;
+  }
+  .brand__stat-num {
+    font-size: 17px;
+  }
+  .brand__stat-label {
+    font-size: 9px;
+  }
+  .login__form-wrap {
+    padding: 32px 24px 28px;
+  }
+  .login__title {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Aerich / migrations state (keep migrations, ignore local db dumps)
+*.sqlite3
+*.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+logs/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Uploads / local storage
+uploads/
+tmp/
+
+# Claude Code internals (local tooling only)
+.agents/
+.claude/
+skills-lock.json
+
+# Images / video / audio: no media files committed
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.bmp
+*.tiff
+*.avif
+*.heic
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+
+# Data files that must never enter this repo (AU or PH): page content,
+# snapshots, DB dumps, conversation logs, invoices, HAR captures, analytics
+*.dump
+*.sql.gz
+*.har
+*.pdf
+*.zip
+convos*.json
+*snapshot*.json
+backups/
+restore_test/
+analytics/
+recordings/
+screenshots/
+
+# Local runtime output
+*.output

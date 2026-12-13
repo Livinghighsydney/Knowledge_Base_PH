@@ -1,0 +1,162 @@
+/* ════════════════════════════════════════════════════════════════
+   Living High — Design tokens
+   Theme: "Aqua Glass" — cool blue / slate, liquid-glass surfaces.
+   Every stylesheet consumes these. Change here, the whole app moves.
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Blue (primary) ───────────────────────────────────────── */
+  --blue-50:  #eff5ff;
+  --blue-100: #dbe8fe;
+  --blue-200: #bfd6fd;
+  --blue-300: #93bbfb;
+  --blue-400: #6098f6;
+  --blue-500: #3b78ec;
+  --blue-600: #2559d9;
+  --blue-700: #1e46b0;
+  --blue-800: #1d3c8c;
+  --blue-900: #1c3570;
+  --blue-950: #142248;
+
+  /* ── Slate (cool neutrals) ────────────────────────────────── */
+  --slate-25:  #fbfcfe;
+  --slate-50:  #f5f8fc;
+  --slate-100: #eaeff7;
+  --slate-200: #dae2ee;
+  --slate-300: #c0cbdc;
+  --slate-400: #93a1b8;
+  --slate-500: #6a7891;
+  --slate-600: #4e5c74;
+  --slate-700: #3a465b;
+  --slate-800: #273244;
+  --slate-900: #18212f;
+  --slate-950: #0c1220;
+
+  /* ── Accent (cyan halo, used sparingly for glow/energy) ───── */
+  --cyan-300: #7ddcf5;
+  --cyan-400: #38c3ea;
+  --cyan-500: #14a5d0;
+
+  /* ── Semantic surfaces ────────────────────────────────────── */
+  --bg:           #ffffff;
+  --bg-tint-a:    #cfe0fb;   /* aurora blob 1 */
+  --bg-tint-b:    #dfe6f6;   /* aurora blob 2 */
+  --bg-tint-c:    #c9e8f5;   /* aurora blob 3 */
+  --surface:      #ffffff;
+  --surface-2:    var(--slate-50);
+  --surface-sunk: var(--slate-100);
+
+  /* ── Liquid glass ─────────────────────────────────────────── */
+  --glass:            rgba(255, 255, 255, 0.62);
+  --glass-strong:     rgba(255, 255, 255, 0.82);
+  --glass-faint:      rgba(255, 255, 255, 0.38);
+  --glass-border:     rgba(255, 255, 255, 0.7);
+  --glass-edge:       rgba(255, 255, 255, 0.95);
+  --glass-hairline:   rgba(28, 53, 112, 0.09);
+  --glass-blur:       22px;
+  --glass-blur-lg:    38px;
+  --glass-sat:        170%;
+
+  /* Dark glass (sidebar, brand panel, dark chrome) */
+  --glass-dark:        rgba(18, 30, 52, 0.58);
+  --glass-dark-strong: rgba(12, 21, 38, 0.78);
+  --glass-dark-border: rgba(255, 255, 255, 0.13);
+  --glass-dark-edge:   rgba(255, 255, 255, 0.22);
+
+  /* ── Text ─────────────────────────────────────────────────── */
+  --text-strong:        var(--slate-900);
+  --text:               var(--slate-700);
+  --text-muted:         var(--slate-500);
+  --text-faint:         var(--slate-400);
+  --text-on-dark:       #eaf1fb;
+  --text-on-dark-muted: rgba(206, 220, 240, 0.62);
+
+  /* ── Lines ────────────────────────────────────────────────── */
+  --line:        var(--slate-200);
+  --line-strong: var(--slate-300);
+  --line-glass:  rgba(255, 255, 255, 0.55);
+
+  /* ── Feedback ─────────────────────────────────────────────── */
+  --danger:       #e0483d;
+  --danger-deep:  #b4281f;
+  --danger-soft:  #fde8e6;
+  --success:      #12a17a;
+  --success-soft: #d9f5ed;
+  --warn:         #d98218;
+  --warn-soft:    #fdf0dc;
+
+  /* ── Brand ────────────────────────────────────────────────── */
+  --primary: var(--blue-600);
+
+  /* ── Brand gradients ──────────────────────────────────────── */
+  --grad-primary: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-700) 100%);
+  --grad-primary-hot: linear-gradient(135deg, var(--blue-400) 0%, var(--blue-600) 100%);
+  --grad-sheen: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  --grad-deep: linear-gradient(160deg, #16233d 0%, #0d1526 55%, #101d38 100%);
+  --grad-text: linear-gradient(120deg, var(--slate-900) 20%, var(--blue-700) 100%);
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-2xl: 40px;
+  --r-pill: 999px;
+
+  /* ── Shadows (soft, cool-tinted — never black) ────────────── */
+  --shadow-xs: 0 1px 2px rgba(20, 40, 80, 0.06);
+  --shadow-sm: 0 2px 8px -2px rgba(20, 40, 80, 0.1);
+  --shadow-md: 0 14px 34px -16px rgba(20, 40, 80, 0.26);
+  --shadow-lg: 0 34px 70px -30px rgba(16, 34, 72, 0.38);
+  --shadow-xl: 0 60px 120px -45px rgba(12, 26, 58, 0.5);
+  --shadow-glow: 0 12px 34px -12px rgba(59, 120, 236, 0.55);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-glass:
+    0 20px 46px -24px rgba(16, 36, 78, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --shadow-glass-dark:
+    0 24px 60px -30px rgba(3, 8, 20, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* ── Focus ring ───────────────────────────────────────────── */
+  --ring: 0 0 0 3px rgba(59, 120, 236, 0.22);
+  --ring-danger: 0 0 0 3px rgba(224, 72, 61, 0.2);
+
+  /* ── Type ─────────────────────────────────────────────────── */
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --tracking-tight: -0.022em;
+  --tracking-tighter: -0.035em;
+  --tracking-wide: 0.16em;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);          /* out-expo-ish */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* gentle overshoot */
+  --t-fast: 140ms;
+  --t-base: 220ms;
+  --t-slow: 420ms;
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --sidebar-w: 268px;
+  --topbar-h: 76px;
+  --page-max: 1180px;
+}
+
+/* Respect users who don't want motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+    --t-slow: 0ms;
+  }
+}

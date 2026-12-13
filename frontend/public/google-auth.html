@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Connecting Google…</title>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-items: center;
+             height: 100vh; margin: 0; color: #34433c; background: #fbf7ee; }
+    </style>
+  </head>
+  <body>
+    <p>Finishing Google sign-in… you can close this window.</p>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.hash.slice(1));
+        var token = params.get("access_token") || "";
+        // Primary channel: same-origin storage event the opener app listens for.
+        try {
+          localStorage.setItem("lh_google_auth", JSON.stringify({ token: token, t: Date.now() }));
+        } catch (e) {}
+        // Fallback: postMessage to opener if it's still available.
+        try {
+          if (window.opener) window.opener.postMessage({ type: "google-auth", access_token: token }, location.origin);
+        } catch (e) {}
+        // Delay close so the opener's poll/storage handler is sure to see it.
+        setTimeout(function () { window.close(); }, 600);
+      })();
+    </script>
+  </body>
+</html>
