@@ -31,6 +31,7 @@ import PageTypeBadge from "../../components/knowledge/PageTypeBadge.jsx";
 import { ModuleIcon } from "../../constants/moduleIcons.jsx";
 import { DEPARTMENTS, departmentLabel } from "../../constants/departments.js";
 import { NEW_PAGE_TYPES } from "../../constants/categories.js";
+import RegionBadge from "../../components/ui/RegionBadge.jsx";
 
 const isAdmin = (role) => role === "admin" || role === "super_admin";
 const MANAGER_ROLES = ["admin", "gm", "super_admin"];
@@ -746,7 +747,10 @@ export default function KnowledgeList() {
     <div className="page">
       <div className="page-head">
         <div>
-          <h2 className="page-head__title">Knowledge base</h2>
+          <div className="title-with-region">
+            <h2 className="page-head__title">Knowledge base</h2>
+            <RegionBadge />
+          </div>
           <p className="page-head__sub">
             {editMode
               ? "Drag to reorder. Add headings to group your cards."

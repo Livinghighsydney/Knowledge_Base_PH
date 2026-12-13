@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import Avatar from "../ui/Avatar.jsx";
 import RoleBadge from "../ui/RoleBadge.jsx";
 import HelpButton from "../../onboarding/HelpButton.jsx";
+import RegionBadge from "../ui/RegionBadge.jsx";
 
 const isManager = (role) => role === "gm" || role === "admin" || role === "super_admin";
 const isAdmin = (role) => role === "admin" || role === "super_admin";
@@ -73,7 +74,10 @@ export default function Topbar() {
         )}
         <div>
           <p className="topbar__eyebrow eyebrow">Living High Operations</p>
-          <h1 className="topbar__title">{titleFor(pathname)}</h1>
+          <div className="title-with-region">
+            <h1 className="topbar__title">{titleFor(pathname)}</h1>
+            <RegionBadge size="sm" />
+          </div>
         </div>
       </div>
 

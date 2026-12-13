@@ -80,4 +80,5 @@ _(Record any shared-code fix made in one copy that the other also needs.)_
 - PH → AU: `views/v1/router.py` mounts `/migrations` only when `app.services.papyrs` exists (harmless in AU).
 - PH → AU (cost bug): `core/database._with_pool_size` clamps `minsize` to ≥ 1; PH allows 0 and adds `max_inactive_connection_lifetime` (`DB_POOL_IDLE_SECONDS`).
 - PH → AU: immutable `Cache-Control` for uuid-named media in `media_view.serve_file`.
+- PH → AU (optional): `RegionBadge` (flag + country pill next to the topbar title and the Knowledge base heading), driven by `REGION_BADGE` / `REGION_FLAG_SVG` in `constants/region.js`; AU would set "Australia" + AU flag, or `REGION_BADGE = ""` to hide it.
 - PH → AU: email footer text via `settings.brand_tagline`; analytics exclusions via `ANALYTICS_EXCLUDED_EMAILS` (AU sets its dev email there); `backup` R2 sync supports `R2_PREFIX`.

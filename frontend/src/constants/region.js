@@ -22,3 +22,15 @@ export const EMAIL_DOMAIN = "livinghigh.com.ph";
 // Brand copy on the login panel.
 export const REGION_NAME = "the Philippines"; // "…the team behind co-living in the Philippines."
 export const REGION_STAT = "Philippines";    // stat tile above the "Co-living" label
+
+// Region badge shown next to the page titles ("which country's KB am I in?").
+// The flag is an inline SVG (Windows browsers don't render flag emoji).
+export const REGION_BADGE = "Philippines";
+export const REGION_FLAG_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6 3">' +
+  '<rect width="6" height="1.5" fill="#0038A8"/>' +
+  '<rect y="1.5" width="6" height="1.5" fill="#CE1126"/>' +
+  '<path d="M0 0L2.6 1.5L0 3Z" fill="#fff"/>' +
+  '<circle cx="0.87" cy="1.5" r="0.3" fill="#FCD116"/>' +
+  '<g fill="#FCD116"><circle cx="0.24" cy="0.36" r="0.09"/><circle cx="0.24" cy="2.64" r="0.09"/><circle cx="2.2" cy="1.5" r="0.09"/></g>' +
+  "</svg>";
