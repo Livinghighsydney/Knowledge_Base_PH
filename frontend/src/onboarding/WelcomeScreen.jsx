@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 
 import { useAuth } from "../context/AuthContext.jsx";
+import BrandMark from "../components/ui/BrandMark.jsx";
 import { useOnboarding } from "./OnboardingContext.jsx";
 import { ROLE_LABEL, ROLE_TAGLINE, ROLE_HIGHLIGHTS } from "./roles.js";
 
@@ -61,7 +62,7 @@ export default function WelcomeScreen() {
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 220, damping: 16, delay: 0.25 }}
         >
-          LH
+          <BrandMark size={34} />
         </motion.div>
 
         <motion.p

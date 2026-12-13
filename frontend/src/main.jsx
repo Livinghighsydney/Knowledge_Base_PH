@@ -15,6 +15,7 @@ import "./styles/dashboard.css";
 import "./styles/components.css";
 import "./styles/knowledge.css";
 import "./styles/onboarding.css";
+import "./styles/mobile.css";
 import "highlight.js/styles/github-dark.css";
 
 applyRegionTheme();

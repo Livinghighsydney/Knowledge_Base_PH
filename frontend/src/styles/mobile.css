@@ -1,0 +1,346 @@
+/* ════════════════════════════════════════════════════════════════
+   Phone polish (≤ 640px). Loaded last in main.jsx so it wins over the
+   desktop styles. Goals: one comfortable column, 40px+ touch targets,
+   nothing wider than the screen, no hover-only controls.
+   ════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 16px text in fields stops iOS Safari from zooming in on focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .rte__toolbar select,
+  .rte__toolbar input {
+    font-size: 13px;
+  }
+
+  /* Leave room above the floating + button and the home indicator. */
+  .page {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .kb-mobile-fab {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* ── Top bar: slimmer, so the title has room ── */
+  .topbar {
+    margin: 8px 0 14px;
+    padding: 9px 10px 9px 12px;
+    gap: 8px;
+  }
+  .topbar__lead {
+    gap: 8px;
+  }
+  .topbar__badge,
+  .topbar__back,
+  .topbar__help {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar__badge svg {
+    width: 20px;
+    height: 20px;
+  }
+  .topbar__title {
+    font-size: 16px;
+  }
+
+  /* ── Page headings ── */
+  .page-head {
+    gap: 6px;
+  }
+  .page-head__title {
+    font-size: 24px;
+  }
+  .page-head__sub {
+    margin-top: 4px;
+    font-size: 13.5px;
+  }
+  .title-with-region {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .kb-search {
+    height: 46px;
+    padding-left: 44px;
+    background-position: 15px center;
+  }
+  .kb-controls--top {
+    margin-bottom: 14px;
+  }
+
+  /* ── Knowledge base cards → compact list rows ──
+     [icon] Label                    [count]
+            chip                              */
+  .kb-cards,
+  .kb-section-cards {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+  .kb-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon label count"
+      "icon meta  count";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 3px;
+    min-height: 66px;
+    padding: 12px 14px 12px 18px;
+    border-radius: 16px;
+  }
+  .kb-card:hover,
+  .kb-card:active {
+    transform: none;
+  }
+  .kb-card::after {
+    display: none;
+  }
+  .kb-card__top {
+    display: contents;
+  }
+  .kb-card__icon {
+    grid-area: icon;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .kb-card__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .kb-card:hover .kb-card__icon {
+    transform: none;
+  }
+  .kb-card__label {
+    grid-area: label;
+    min-width: 0;
+    font-size: 15px !important;
+    line-height: 1.25;
+  }
+  .kb-card__meta {
+    grid-area: meta;
+    margin-top: 0;
+    gap: 4px;
+  }
+  .kb-card__meta .kb-chip {
+    padding: 1px 8px;
+    font-size: 11px;
+  }
+  .kb-card__count {
+    grid-area: count;
+    align-self: center;
+  }
+  /* No hover on touch: the pencil would never appear, and modules are
+     edited from a larger screen. */
+  .kb-card__edit {
+    display: none;
+  }
+  /* Accent stripe moves to the left edge of the row. */
+  .kb-card[style*="--accent"]:not(.kb-card--locked)::before {
+    background: linear-gradient(rgb(var(--accent)), rgb(var(--accent))) left / 4px 100% no-repeat;
+  }
+
+  /* Empty cards: a round + replaces the count; the chip stays visible. */
+  .kb-card--empty .kb-card__count {
+    display: none;
+  }
+  .kb-card--empty .kb-card__meta,
+  .kb-card--empty:hover .kb-card__meta {
+    opacity: 1;
+  }
+  .kb-card__add {
+    position: static;
+    grid-area: count;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0;
+    color: rgb(var(--accent, 37 89 217));
+    background: rgb(var(--accent, 37 89 217) / 0.1);
+    border: 1.5px dashed rgb(var(--accent, 37 89 217) / 0.45);
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+  .kb-card__add svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* ── Category header: primary action full width, the rest share a row ── */
+  .cat-head__actions {
+    gap: 8px;
+  }
+  .cat-head__actions > * {
+    flex: 1 1 auto;
+  }
+  .cat-head__actions .btn {
+    flex: 1 1 auto;
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .cat-head__actions .btn--primary {
+    order: -1;
+    flex: 1 1 100%;
+    height: 46px;
+    font-size: 15px;
+  }
+  .cat-head__actions .style-picker {
+    display: flex;
+    flex: 1 1 auto;
+  }
+  .cat-head__actions .style-picker > .btn {
+    width: 100%;
+  }
+  .cat-head__actions .style-picker__cur {
+    display: none;
+  }
+
+  /* ── Editor: the formatting toolbar becomes one swipeable row ── */
+  .rte__toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rte__toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .rte__toolbar > * {
+    flex: none;
+  }
+
+  /* Wide tables in documents scroll inside their own box. */
+  .rte__content table,
+  .pv-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* ── Analytics: grid cells may shrink; wide tables scroll in their panel ── */
+  .an-two-col > *,
+  .an-kpi-grid > * {
+    min-width: 0;
+  }
+  .an-panel {
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .an-panel__head-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ── Dialogs open as bottom sheets; the action buttons stay in view ── */
+  .modal-overlay {
+    place-items: end stretch;
+    padding: 12px 0 0;
+    overflow: hidden;
+  }
+  .modal {
+    max-width: none;
+    max-height: calc(100dvh - 12px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 24px 18px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    background: #fff;
+  }
+  .modal__actions {
+    position: sticky;
+    bottom: calc(-16px - env(safe-area-inset-bottom));
+    z-index: 2;
+    margin: 18px -18px calc(-16px - env(safe-area-inset-bottom));
+    padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--line);
+  }
+
+  /* Full-height drawers (invite, resend): solid white, tighter padding. */
+  .drawer {
+    width: 100%;
+    padding: 20px 18px 0;
+    background: #fff;
+    border-right: none;
+  }
+  .drawer .modal__actions {
+    bottom: 0;
+    margin-bottom: 0;
+  }
+
+  /* Layout picker: a sheet pinned to the bottom of the screen. */
+  .style-picker__panel {
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    min-width: 0;
+    max-height: 72dvh;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 0 -10px 40px -12px rgba(20, 40, 80, 0.35);
+  }
+
+  /* ── Login / auth pages: the brand panel becomes a compact banner ── */
+  .brand {
+    min-height: 0;
+    padding: 26px 22px 24px;
+  }
+  .brand__sun {
+    width: 230px;
+    height: 230px;
+    top: -95px;
+    right: -95px;
+  }
+  .brand__star--c {
+    display: none;
+  }
+  .brand__hero {
+    padding: 22px 0 18px;
+  }
+  .brand__headline {
+    font-size: 30px;
+  }
+  .brand__lede {
+    font-size: 14px;
+  }
+  .brand__skyline {
+    height: 16%;
+  }
+  .brand__footer {
+    margin-top: 18px;
+  }
+  .login__form-side {
+    padding: 22px 14px 26px;
+  }
+}
+
+/* Very narrow phones (≤ 380px): stats in the brand rail stack tighter. */
+@media (max-width: 380px) {
+  .brand__stats {
+    padding: 12px 12px;
+  }
+  .brand__stat-num {
+    font-size: 15px;
+  }
+  .page-head__title {
+    font-size: 22px;
+  }
+}
