@@ -32,8 +32,16 @@ import { ModuleIcon } from "../../constants/moduleIcons.jsx";
 import { DEPARTMENTS, departmentLabel } from "../../constants/departments.js";
 import { NEW_PAGE_TYPES } from "../../constants/categories.js";
 import RegionBadge from "../../components/ui/RegionBadge.jsx";
+import { accentFor } from "../../constants/accents.js";
+import { CATEGORY_META } from "../../constants/categories.js";
 
 const isAdmin = (role) => role === "admin" || role === "super_admin";
+
+// Editor URL for a new document in a module (and optionally a department),
+// the same URL CategoryView's "Add" button builds.
+const newDocHref = (category, department) =>
+  `/knowledge/new?category=${category}&type=${CATEGORY_META[category]?.defaultType || "general"}` +
+  (department ? `&department=${department}` : "");
 const MANAGER_ROLES = ["admin", "gm", "super_admin"];
 
 const TEAM_EXTRA_VIEWABLE = { accounting: ["leadership"] };
@@ -249,30 +257,53 @@ function SortableEditHeading({ item, onTextChange, onDelete, onStyleChange }) {
   );
 }
 
+// "+ Add first document" button shown on empty cards (on hover on desktop).
+function AddFirstDoc({ onAdd, label }) {
+  return (
+    <button
+      type="button"
+      className="kb-card__add"
+      aria-label={`Add the first document to ${label}`}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAdd(); }}
+    >
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4">
+        <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+      </svg>
+      Add first document
+    </button>
+  );
+}
+
 // ── Module card (view mode) ───────────────────────────────────────────────────
-function ModuleCard({ mod, onOpen, onEdit, canManage }) {
+function ModuleCard({ mod, onOpen, onEdit, canManage, onAdd }) {
   const managersOnly = mod.staff_access === false;
   const teams = mod.allowed_teams || [];
+  const count = mod.page_count ?? 0;
+  const isArchive = mod.slug === "archive";
+  const empty = count === 0 && !mod.removed;
   return (
     <motion.a
       href={`/knowledge/category/${mod.slug}`}
-      className={`kb-card ${managersOnly ? "kb-card--locked" : ""} ${mod.removed ? "kb-card--hidden" : ""}`}
+      className={`kb-card ${managersOnly ? "kb-card--locked" : ""} ${mod.removed ? "kb-card--hidden" : ""} ${empty ? "kb-card--empty" : ""}`}
+      style={{ textDecoration: "none", color: "inherit", "--accent": accentFor(mod.slug) }}
       variants={cardRise}
       whileHover={{ y: -5 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); onOpen(); } }}
-      style={{ textDecoration: "none", color: "inherit" }}
     >
       <div className="kb-card__top">
         <span className="kb-card__icon"><ModuleIcon icon={mod.icon} size={24} /></span>
-        <span className="kb-card__count">{mod.page_count ?? 0}</span>
+        <span className="kb-card__count">{count}</span>
       </div>
       <div className="kb-card__label">
         {mod.label}
         {managersOnly && <span className="kb-card__lock" title="Managers only">🔒</span>}
       </div>
       <div className="kb-card__meta">
+        {empty && (
+          <span className="kb-chip kb-chip--empty">{isArchive ? "Nothing archived" : "No documents yet"}</span>
+        )}
         {mod.removed && <span className="kb-chip kb-chip--muted">Removed</span>}
         {mod.hidden && <span className="kb-chip kb-chip--muted">Hidden from search</span>}
         {managersOnly ? (
@@ -283,6 +314,7 @@ function ModuleCard({ mod, onOpen, onEdit, canManage }) {
           <span className="kb-chip kb-chip--muted">All staff</span>
         )}
       </div>
+      {empty && !isArchive && onAdd && <AddFirstDoc onAdd={onAdd} label={mod.label} />}
       {canManage && (
         <button
           className="kb-card__edit"
@@ -300,17 +332,18 @@ function ModuleCard({ mod, onOpen, onEdit, canManage }) {
 }
 
 // ── Department tile (view mode) ───────────────────────────────────────────────
-function DeptTile({ label, icon, count, onOpen, canManage, onEdit, hidden, managersOnly, href }) {
+function DeptTile({ label, icon, count, onOpen, canManage, onEdit, hidden, managersOnly, href, accentKey, onAdd }) {
+  const empty = count === 0 && !hidden;
   return (
     <motion.a
       href={href}
-      className={`kb-card ${managersOnly ? "kb-card--locked" : ""} ${hidden ? "kb-card--hidden" : ""}`}
+      className={`kb-card ${managersOnly ? "kb-card--locked" : ""} ${hidden ? "kb-card--hidden" : ""} ${empty ? "kb-card--empty" : ""}`}
+      style={{ textDecoration: "none", color: "inherit", "--accent": accentFor(accentKey || label) }}
       variants={cardRise}
       whileHover={{ y: -5 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); onOpen(); } }}
-      style={{ textDecoration: "none", color: "inherit" }}
     >
       <div className="kb-card__top">
         <span className="kb-card__icon"><ModuleIcon icon={icon} size={24} /></span>
@@ -323,12 +356,15 @@ function DeptTile({ label, icon, count, onOpen, canManage, onEdit, hidden, manag
       <div className="kb-card__meta">
         {hidden ? (
           <span className="kb-chip kb-chip--muted">Hidden</span>
+        ) : empty ? (
+          <span className="kb-chip kb-chip--empty">No documents yet</span>
         ) : (
           <span className="kb-chip kb-chip--muted">
             {count === 1 ? "1 document" : `${count} documents`}
           </span>
         )}
       </div>
+      {empty && onAdd && <AddFirstDoc onAdd={onAdd} label={label} />}
       {canManage && (
         <button
           className="kb-card__edit"
@@ -684,6 +720,7 @@ export default function KnowledgeList() {
           canManage={admin}
           onOpen={() => openCategory(mod.slug)}
           onEdit={setModuleEdit}
+          onAdd={() => navigate(newDocHref(mod.slug))}
         />
       );
     }
@@ -702,6 +739,8 @@ export default function KnowledgeList() {
         onEdit={() => setDeptEdit({ value: item.ref, defaultLabel: d.label, defaultIcon: deptModule?.icon })}
         href={`/knowledge/category/${deptModule?.slug}/${item.ref}`}
         onOpen={() => navigate(`/knowledge/category/${deptModule?.slug}/${item.ref}`)}
+        accentKey={item.ref}
+        onAdd={() => navigate(newDocHref(deptModule?.slug, item.ref))}
       />
     );
   }, [cardCatalog, admin, deptVisible, deptByValue, deptCounts, deptModule, navigate]);
@@ -733,10 +772,12 @@ export default function KnowledgeList() {
                     onEdit={() => setDeptEdit({ value: d.value, defaultLabel: d.label, defaultIcon: mod.icon })}
                     href={`/knowledge/category/${mod.slug}/${d.value}`}
                     onOpen={() => navigate(`/knowledge/category/${mod.slug}/${d.value}`)}
+                    accentKey={d.value}
+                    onAdd={() => navigate(newDocHref(mod.slug, d.value))}
                   />
                 );
               })
-          : [<ModuleCard key={mod.slug} mod={mod} canManage={admin} onOpen={() => openCategory(mod.slug)} onEdit={setModuleEdit} />]
+          : [<ModuleCard key={mod.slug} mod={mod} canManage={admin} onOpen={() => openCategory(mod.slug)} onEdit={setModuleEdit} onAdd={() => navigate(newDocHref(mod.slug))} />]
       )}
     </motion.div>
   );

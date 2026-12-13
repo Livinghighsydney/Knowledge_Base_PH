@@ -82,4 +82,5 @@ _(Record any shared-code fix made in one copy that the other also needs.)_
 - PH → AU: immutable `Cache-Control` for uuid-named media in `media_view.serve_file`.
 - PH → AU (optional): `RegionBadge` (flag + country pill next to the topbar title and the Knowledge base heading), driven by `REGION_BADGE` / `REGION_FLAG_SVG` in `constants/region.js`; AU would set "Australia" + AU flag, or `REGION_BADGE = ""` to hide it.
 - PH → AU (design, optional): `BrandMark` SVG logomark (roof + H) replaces the "LH" text tile in the topbar and login panel; ghost buttons and the KB search box use a visible `--line` border instead of the white glass border (they blended into the white background).
+- PH → AU (design, optional): KB home cards get a per-module/department accent colour (`constants/accents.js`: icon tile, count, 4px top stripe, hover glow) and an empty state ("No documents yet" chip; "+ Add first document" button on hover that opens the editor in that module/department).
 - PH → AU: email footer text via `settings.brand_tagline`; analytics exclusions via `ANALYTICS_EXCLUDED_EMAILS` (AU sets its dev email there); `backup` R2 sync supports `R2_PREFIX`.
