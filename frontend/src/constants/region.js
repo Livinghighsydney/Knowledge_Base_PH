@@ -34,3 +34,22 @@ export const REGION_FLAG_SVG =
   '<circle cx="0.87" cy="1.5" r="0.3" fill="#FCD116"/>' +
   '<g fill="#FCD116"><circle cx="0.24" cy="0.36" r="0.09"/><circle cx="0.24" cy="2.64" r="0.09"/><circle cx="2.2" cy="1.5" r="0.09"/></g>' +
   "</svg>";
+
+// Greeting on the login brand panel ("Mabuhay" = welcome, in Filipino).
+export const REGION_GREETING = "Mabuhay";
+
+// Region colours (the Philippine flag): royal blue, red, sun gold.
+// Exposed as CSS variables --region-blue / --region-red / --region-gold by
+// applyRegionTheme(), called once at startup in main.jsx.
+export const REGION_THEME = {
+  blue: "#0038A8",
+  red: "#CE1126",
+  gold: "#FCD116",
+};
+
+export function applyRegionTheme() {
+  const root = document.documentElement.style;
+  root.setProperty("--region-blue", REGION_THEME.blue);
+  root.setProperty("--region-red", REGION_THEME.red);
+  root.setProperty("--region-gold", REGION_THEME.gold);
+}

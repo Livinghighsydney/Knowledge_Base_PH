@@ -6,6 +6,7 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ModulesProvider } from "./context/ModulesContext.jsx";
 import { OnboardingProvider } from "./onboarding/OnboardingContext.jsx";
+import { applyRegionTheme } from "./constants/region.js";
 
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -15,6 +16,8 @@ import "./styles/components.css";
 import "./styles/knowledge.css";
 import "./styles/onboarding.css";
 import "highlight.js/styles/github-dark.css";
+
+applyRegionTheme();
 
 const app = (
   <BrowserRouter>

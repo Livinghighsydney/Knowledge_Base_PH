@@ -20,104 +20,110 @@
   display: flex;
   flex-direction: column;
   color: var(--text-on-dark);
-  background: var(--grad-deep);
+  background: #061433;
   isolation: isolate;
   border-radius: 0 var(--r-2xl) var(--r-2xl) 0;
   box-shadow: var(--shadow-xl);
 }
 
-/* Aurora: three slow blobs, blurred into one another. */
-.brand__mesh {
+/* Sky: deep night blue at the top warming to a sunset at the horizon. */
+.brand__sky {
   position: absolute;
-  inset: -22%;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(70% 55% at 12% 8%, rgba(0, 56, 168, 0.55), transparent 70%),
+    radial-gradient(60% 45% at 85% 105%, rgba(206, 17, 38, 0.38), transparent 70%),
+    linear-gradient(180deg, #061433 0%, #0a1f4d 42%, #1c2a63 68%, #4a2a5e 86%, #7a3350 100%);
+}
+
+/* Golden-hour glow rising from behind the skyline. */
+.brand__glow {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  height: 62%;
   z-index: -2;
   background:
-    radial-gradient(30vmax 28vmax at 18% 22%, rgba(59, 120, 236, 0.62), transparent 62%),
-    radial-gradient(26vmax 26vmax at 82% 30%, rgba(20, 165, 208, 0.42), transparent 64%),
-    radial-gradient(32vmax 30vmax at 60% 88%, rgba(37, 89, 217, 0.55), transparent 66%),
-    radial-gradient(22vmax 22vmax at 24% 78%, rgba(125, 220, 245, 0.24), transparent 62%);
-  filter: blur(22px) saturate(130%);
-  animation: brand-drift 26s var(--ease-in-out) infinite alternate;
+    radial-gradient(50% 60% at 70% 100%, rgba(252, 209, 22, 0.42), transparent 70%),
+    radial-gradient(70% 70% at 40% 100%, rgba(255, 122, 69, 0.3), transparent 72%);
+  filter: blur(18px);
+  animation: brand-breathe 9s var(--ease-in-out) infinite alternate;
 }
 
-@keyframes brand-drift {
-  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  50%  { transform: translate3d(-3%, 3%, 0) scale(1.1) rotate(2deg); }
-  100% { transform: translate3d(3%, -2%, 0) scale(1.04) rotate(-2deg); }
+@keyframes brand-breathe {
+  from { opacity: 0.75; transform: translateY(2%); }
+  to   { opacity: 1;    transform: translateY(0); }
 }
 
-/* Faint architectural grid, gives the panel a sense of scale. */
+/* Faint grid, masked so it fades out toward the edges. */
 .brand::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(90% 80% at 50% 40%, #000 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(90% 80% at 50% 40%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(80% 60% at 50% 30%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(80% 60% at 50% 30%, #000 10%, transparent 75%);
 }
 
-/* Oversized ghost monogram. */
-.brand__glyph {
+/* The sun: large, slowly turning, half off the top-right corner. */
+.brand__sun {
   position: absolute;
-  right: -6%;
-  bottom: -14%;
+  top: -175px;
+  right: -175px;
+  width: 440px;
+  height: 440px;
   z-index: -1;
-  font-family: var(--font-display);
-  font-size: clamp(240px, 34vw, 460px);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: var(--tracking-tighter);
-  color: rgba(255, 255, 255, 0.045);
-  user-select: none;
-  animation: float-slow 16s var(--ease-in-out) infinite;
-}
-
-/* Floating glass orbs — depth cues in front of the aurora. */
-.brand__orb {
-  position: absolute;
-  z-index: 0;
-  border-radius: 50%;
+  opacity: 0.62;
+  filter: drop-shadow(0 0 50px rgba(252, 209, 22, 0.35));
   pointer-events: none;
-  background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.05) 45%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 2px 12px rgba(255, 255, 255, 0.28),
-    inset 0 -14px 30px rgba(20, 40, 90, 0.35),
-    0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.brand__sun-rays {
+  transform-origin: 0 0;
+  animation: sun-turn 90s linear infinite;
+}
+@keyframes sun-turn {
+  to { transform: rotate(360deg); }
 }
 
-.brand__orb--a {
-  width: 190px;
-  height: 190px;
-  top: 12%;
-  right: 12%;
+/* Three gold stars. */
+.brand__star {
+  position: absolute;
+  z-index: -1;
+  fill: var(--region-gold, #fcd116);
+  filter: drop-shadow(0 0 8px rgba(252, 209, 22, 0.7));
+  pointer-events: none;
 }
+.brand__star--a { width: 22px; height: 22px; top: 21%; left: 46%; }
+.brand__star--b { width: 15px; height: 15px; top: 36%; left: 70%; }
+.brand__star--c { width: 12px; height: 12px; top: 14%; left: 30%; }
 
-.brand__orb--b {
-  width: 96px;
-  height: 96px;
-  top: 46%;
-  right: 34%;
-  opacity: 0.8;
+/* City skyline along the bottom edge. */
+.brand__skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24%;
+  z-index: -1;
+  pointer-events: none;
 }
-
-.brand__orb--c {
-  width: 54px;
-  height: 54px;
-  top: 26%;
-  right: 40%;
-  opacity: 0.65;
+.brand__skyline-back rect {
+  fill: rgba(40, 28, 80, 0.5);
+}
+.brand__skyline-front rect {
+  fill: #0a1230;
+  opacity: 0.92;
+}
+.brand__windows rect {
+  fill: var(--region-gold, #fcd116);
+  opacity: 0.45;
 }
 
 .brand__inner {
@@ -155,12 +161,45 @@
     0 10px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
+.brand__mark .region-badge {
+  margin-left: 4px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .brand__mark-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 16px;
   letter-spacing: var(--tracking-tight);
   color: #fff;
+}
+
+/* ── Greeting pill ── */
+.brand__greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff3c4;
+  background: rgba(252, 209, 22, 0.1);
+  border: 1px solid rgba(252, 209, 22, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.brand__greeting-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--region-gold, #fcd116);
+  box-shadow: 0 0 0 4px rgba(252, 209, 22, 0.2), 0 0 12px rgba(252, 209, 22, 0.8);
 }
 
 /* ── Hero copy ── */
@@ -181,7 +220,7 @@
 }
 
 .brand__headline-accent {
-  background: linear-gradient(100deg, var(--cyan-300) 0%, #b9d4ff 55%, #ffffff 100%);
+  background: linear-gradient(100deg, var(--region-gold, #fcd116) 0%, #ffb347 50%, #ff7a59 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -203,7 +242,7 @@
   gap: 4px;
   padding: 18px 22px;
   border-radius: var(--r-lg);
-  background: var(--glass-dark);
+  background: rgba(8, 16, 44, 0.55);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   border: 1px solid var(--glass-dark-border);
@@ -223,6 +262,25 @@
   font-weight: 700;
   letter-spacing: var(--tracking-tight);
   color: #fff;
+}
+
+.brand__stat-num--clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.brand__live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: live-pulse 2s ease-out infinite;
+}
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
 }
 
 .brand__stat-label {
@@ -276,6 +334,23 @@
   -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-sat));
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass), var(--shadow-lg);
+}
+
+/* Flag stripe along the top of the card. */
+.login__form-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(
+    90deg,
+    var(--region-blue, #0038a8) 0 33.3%,
+    var(--region-red, #ce1126) 33.3% 66.6%,
+    var(--region-gold, #fcd116) 66.6% 100%
+  );
 }
 
 /* Specular edge highlight on the card. */
@@ -402,20 +477,14 @@
     padding: 40px 28px 34px;
     min-height: 380px;
   }
-  .brand__glyph {
-    font-size: 300px;
-    right: -10%;
-    bottom: -22%;
+  .brand__sun {
+    width: 340px;
+    height: 340px;
+    top: -120px;
+    right: -120px;
   }
-  .brand__orb--b,
-  .brand__orb--c {
+  .brand__star--b {
     display: none;
-  }
-  .brand__orb--a {
-    width: 130px;
-    height: 130px;
-    top: 8%;
-    right: 8%;
   }
   .brand__hero {
     padding: 32px 0 26px;
