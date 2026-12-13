@@ -55,14 +55,15 @@ Decisions confirmed (2026-12-13): "Suburb" becomes **Area** in the UI; all modul
 - [x] Create area + property (new area "Makati" appears as its own group), department doc, upload image (S3 stand-in; proxy serves it with immutable cache), invite + accept user (staff view correct), archive, audit log → test DB, storage and image wiped
 
 ## Phase 6 — Provision hosting **(you: accounts)**
-- [ ] GitHub repo (e.g. `Livinghighsydney/Living-High-KB-PH`) + push
-- [ ] Neon project (Singapore) → `DATABASE_URL`
-- [ ] Supabase project (Singapore) → private bucket `kb-assets` + S3 keys
-- [ ] Railway project (Singapore) → backend service, env vars, `api.livinghigh.com.ph`
-- [ ] Vercel project → frontend, `VITE_API_BASE`, `kb.livinghigh.com.ph`
-- [ ] DNS records for both subdomains
-- [ ] Resend: verify `livinghigh.com.ph` sender domain
+- [x] GitHub repo `Livinghighsydney/Knowledge_Base_PH` + push (initial commit `cc973a1`)
+- [ ] Neon project (Singapore) → `DATABASE_URL` **(blocked: needs a Neon API key; AU .env only holds AU's DB URL)**
+- [ ] Supabase project (Singapore) → private bucket `kb-assets` + S3 keys **(blocked: needs a Supabase access token; AU .env only holds AU's project keys)**
+- [~] Railway project `living-high-kb-ph` created (workspace "livinghighsydney's Projects", id `2e7d7888-…`). Still to do: service from `backend/`, Singapore region, env vars, `api.livinghigh.com.ph` (after Neon + Supabase)
+- [x] Vercel project `living-high-kb-ph` (team Livinghigh, separate from AU's `living-high-kb`): root `frontend`, Vite, Node 24, Git-connected to `Livinghighsydney/Knowledge_Base_PH` (main). Env vars `VITE_API_BASE`, `VITE_APP_TIMEZONE`, `VITE_APP_LOCALE`. Domain `kb.livinghigh.com.ph` added
+- [~] DNS at Porkbun (API access on for livinghigh.com.ph only). Resend records added (DKIM `resend._domainkey`, MX + SPF TXT `send`, CNAME `rsend`). `kb` CNAME → Vercel added. Still to add: `api` (Railway). The default parking ALIAS and wildcard CNAME are still in place.
+- [~] Resend: domain `livinghigh.com.ph` added (Tokyo region). DNS is published and verification is triggered; waiting on Resend. Separate PH key, sending-only, restricted to that domain (stored in gitignored `backend/.env.production.local`)
 - [ ] GitHub secrets for backups (Neon URL, Supabase, R2, Slack)
+- First super admin: `zunair@livinghigh.com.au` (seed after Neon is up)
 
 ## Phase 7 — Go-live checks
 - [ ] Seed structure + super admin on production
