@@ -7,6 +7,7 @@ import Avatar from "../ui/Avatar.jsx";
 import RoleBadge from "../ui/RoleBadge.jsx";
 import HelpButton from "../../onboarding/HelpButton.jsx";
 import RegionBadge from "../ui/RegionBadge.jsx";
+import BrandMark from "../ui/BrandMark.jsx";
 
 const isManager = (role) => role === "gm" || role === "admin" || role === "super_admin";
 const isAdmin = (role) => role === "admin" || role === "super_admin";
@@ -63,7 +64,7 @@ export default function Topbar() {
           title="Home"
           aria-label="Home"
         >
-          <span className="topbar__badge">LH</span>
+          <span className="topbar__badge"><BrandMark size={22} /></span>
         </button>
         {canGoBack && (
           <button className="topbar__back" onClick={() => navigate(-1)} title="Go back" aria-label="Go back">

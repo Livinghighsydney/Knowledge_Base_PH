@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { REGION_NAME, REGION_STAT } from "../../constants/region.js";
+import BrandMark from "../ui/BrandMark.jsx";
 
 const item = {
   hidden: { opacity: 0, y: 22, filter: "blur(6px)" },
@@ -42,7 +43,7 @@ export default function BrandPanel() {
 
       <motion.div className="brand__inner" initial="hidden" animate="show">
         <motion.div className="brand__mark" variants={item} custom={0}>
-          <span className="brand__mark-badge">LH</span>
+          <span className="brand__mark-badge"><BrandMark size={24} /></span>
           <span className="brand__mark-name">Living High</span>
         </motion.div>
 
